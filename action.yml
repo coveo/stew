@@ -62,11 +62,14 @@ runs:
       shell: bash
       run: echo "$HOME/.local/bin" >> "$GITHUB_PATH" # zizmor: ignore[github-env]
 
+    # pipx 1.19.3 refuses folders that another account can change, and the
+    # GitHub Ubuntu runner images make /opt (PIPX_HOME=/opt/pipx) world-writable.
+    # Stay on the last version that works there until the runners are fixed.
     - name: Upgrade python tools and install pipx
       shell: bash
       env:
         PYTHON_EXEC: ${{ inputs.python-exec }}
-      run: $PYTHON_EXEC -m pip install --upgrade pip wheel setuptools pipx --user --disable-pip-version-check
+      run: $PYTHON_EXEC -m pip install --upgrade pip wheel setuptools 'pipx<1.19.3' --user --disable-pip-version-check
 
     - name: poetry and stew
       shell: bash
