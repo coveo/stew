@@ -51,7 +51,7 @@ def merge(a: dict, b: dict) -> None:
 
 def load_config_from_presets(io: IO, data: Mapping[str, Any]) -> tuple[dict, dict]:
     """Loads the stew and ci sections from the given data."""
-    stew_config = dict_lookup(data, "tool", "stew", default={})
+    stew_config: dict[str, Any] = dict_lookup(data, "tool", "stew", default={})
 
     # always start with the default preset
     presets = ["default"]
